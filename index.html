@@ -3,19 +3,854 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluxograma — Bacharelado em Física</title>
+<title>Fluxograma Cósmico — Bacharelado em Física</title>
 <style>
+:root {
+  --bg:#06040d;
+  --panel:rgba(20,13,31,.84);
+  --panel-strong:rgba(13,8,22,.94);
+  --text:#f8eaff;
+  --muted:#baa8c7;
+  --pink:#ff7bd8;
+  --pink2:#d959b8;
+  --violet:#9f6cff;
+  --cyan:#49e6e0;
+  --gold:#f3b83f;
+  --green:#85c655;
+  --border:rgba(255,255,255,.16);
+  --shadow:0 18px 60px rgba(0,0,0,.42);
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#06040d;color:#f8eaff;font-family:Inter,Segoe UI,Arial,sans-serif}
-main{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:48px 0}
-h1{margin:0;color:#ff7bd8;font-family:Georgia,serif}
-p{color:#baa8c7}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:linear-gradient(180deg,rgba(3,4,15,.2),rgba(7,3,17,.38));
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:-3;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.82) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(230,155,255,.75) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(113,220,255,.55) 0 1px, transparent 1.4px);
+  background-size:71px 71px, 123px 123px, 189px 189px;
+  background-position:0 0, 32px 47px, 84px 19px;
+  opacity:.7;
+}
+.cosmic-background{position:fixed;inset:-3%;z-index:-4;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 8% 28%,rgba(235,74,184,.16),transparent 24%),radial-gradient(ellipse at 92% 18%,rgba(115,70,235,.2),transparent 27%),radial-gradient(ellipse at 74% 88%,rgba(0,202,218,.1),transparent 24%),radial-gradient(ellipse at 42% 72%,rgba(149,48,194,.08),transparent 32%),linear-gradient(135deg,#02040e 0%,#09051b 48%,#020711 100%)}
+.cosmic-background::before{content:"";position:absolute;inset:-15%;opacity:.48;filter:blur(22px);background:conic-gradient(from 120deg at 10% 55%,transparent,rgba(255,66,184,.16),transparent 24%),conic-gradient(from 300deg at 88% 42%,transparent,rgba(91,57,222,.18),transparent 22%);animation:nebulaDrift 28s ease-in-out infinite alternate}
+.cosmic-background::after{content:"";position:absolute;inset:0;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.space-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.science-ink{fill:none;stroke:#8feaf4;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.22;filter:drop-shadow(0 0 5px rgba(77,226,239,.25))}.science-ink.pink{stroke:#f78bd8}.science-ink.violet{stroke:#bd91ff}.formula{fill:#b7dff1;font:italic 15px Georgia,serif;opacity:.18;letter-spacing:.04em}.constellation{fill:none;stroke:#a9bfff;stroke-width:.65;opacity:.22}.constellation-dot{fill:#d7e4ff;opacity:.55}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #9feaff;opacity:.65;animation:floatParticle 14s ease-in-out infinite}.particle.p1{left:13%;top:38%;animation-delay:-2s}.particle.p2{left:28%;top:12%;animation-delay:-8s;width:2px;height:2px}.particle.p3{left:73%;top:24%;animation-delay:-5s}.particle.p4{left:88%;top:62%;animation-delay:-11s;width:4px;height:4px;background:#f194e3}.particle.p5{left:55%;top:86%;animation-delay:-4s}.particle.p6{left:36%;top:67%;animation-delay:-13s;background:#a998ff}
+@keyframes nebulaDrift{to{transform:translate3d(2.5%,-1.5%,0) scale(1.05) rotate(.8deg)}}@keyframes floatParticle{0%,100%{transform:translate3d(0,0,0);opacity:.25}50%{transform:translate3d(18px,-34px,0);opacity:.85}}@media(prefers-reduced-motion:reduce){.cosmic-background::before,.particle{animation:none}}
+.planet,.ring-planet,.forensic-decor{display:none}
+header{padding:24px 28px 18px;display:grid;grid-template-columns:minmax(360px,1fr) auto;gap:18px;align-items:end}
+.eyebrow{font-family:Georgia,serif;color:#ff9ee5;font-size:18px;letter-spacing:.04em}
+h1{margin:4px 0 2px;font-family:Georgia,serif;font-size:clamp(34px,4vw,62px);line-height:.98;color:#ff92df;text-shadow:0 0 22px rgba(255,99,220,.25)}
+.subtitle{color:#e9d6ee;font-family:Georgia,serif;font-size:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.action-btn{border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(70,36,88,.82),rgba(30,17,43,.9));color:#ffd8f4;padding:11px 14px;border-radius:8px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.action-btn:hover{border-color:#ff82d9;transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:240px minmax(1200px,1fr);gap:18px;padding:0 22px 34px}
+.sidebar{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.panel h3{margin:0 0 10px;color:#ffb0e8;font-size:18px}
+.panel p,.panel li{color:var(--muted);font-size:13px;line-height:1.55}
+.progress-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.progress-track{height:10px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#ff77d8,#9d64ff);transition:.25s}
+.completed-list{max-height:280px;overflow:auto;padding-right:4px}
+.completed-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px;color:#dacbe2}
+.completed-item .mini-check{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;background:#ea75ce;color:#1c0d1c;font-size:11px;font-weight:900;flex:0 0 auto}
+.filter-select{width:100%;background:#160e20;color:#eadcf0;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:10px}
+.clear-completed{width:100%;margin-top:12px;border:1px solid rgba(255,120,200,.28);background:rgba(111,35,82,.22);color:#ff9fdb;padding:9px;border-radius:8px;cursor:pointer}
+.content{min-width:0}
+.board-wrap{overflow:auto;border-radius:16px;background:rgba(4,3,10,.28);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);padding:12px}
+.board{position:relative;min-width:1480px;display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-items:start}
+.period{position:relative;z-index:2;min-width:170px}
+.period h2{margin:0 0 10px;background:linear-gradient(180deg,rgba(61,27,73,.92),rgba(29,13,39,.96));border:1px solid rgba(255,124,218,.18);color:#f5d7f0;text-align:center;padding:11px 8px;border-radius:8px;font-size:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.course{position:relative;min-height:112px;border:1px solid rgba(255,255,255,.19);border-radius:8px;padding:17px 10px 10px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 8px 20px rgba(0,0,0,.22)}
+.course:hover,.course.active{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 0 0 1px currentColor,0 0 22px rgba(93,221,255,.2)}
+.course.dim{opacity:.18;filter:saturate(.4)}
+.course.completed{box-shadow:0 0 0 1px #ff81d8,0 0 24px rgba(255,96,214,.28)}
+.course.completed::after{content:"CURSADA";position:absolute;right:-25px;bottom:10px;transform:rotate(-34deg);font-size:10px;letter-spacing:.13em;background:rgba(255,101,211,.88);color:#220d21;padding:3px 26px;font-weight:900}
+.course.basic{background:linear-gradient(180deg,rgba(95,29,70,.72),rgba(55,22,48,.9));color:#ff9edd}
+.course.general{background:linear-gradient(180deg,rgba(35,55,105,.77),rgba(24,34,72,.92));color:#81b4ff}
+.course.specific{background:linear-gradient(180deg,rgba(14,74,84,.75),rgba(9,47,55,.94));color:#57e2df}
+.course.complementary{background:linear-gradient(180deg,rgba(101,65,9,.72),rgba(59,38,6,.92));color:#ffc850}
+.course.extension{background:linear-gradient(180deg,rgba(43,78,30,.78),rgba(27,50,19,.94));color:#9ae067}
+.course.optional{background:linear-gradient(180deg,rgba(75,32,102,.78),rgba(49,22,68,.94));color:#d39aff}
+.course-number{text-align:center;font-size:13px;color:currentColor;opacity:.86}
+.course-title{text-align:center;color:#f5edf8;font-size:15px;line-height:1.2;font-weight:650}
+.course-meta{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:#cabdd1;margin-top:12px}
+.done-check{position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;background:rgba(7,4,12,.5);color:inherit;display:grid;place-items:center;cursor:pointer;opacity:.58;font-size:12px;font-weight:900;z-index:3}
+.course.completed .done-check{background:#ff7bd8;color:#240d21;border-color:#ffb4e8;opacity:1}
+svg#links{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.link{fill:none;stroke-width:2.2;opacity:.52;marker-end:url(#arrow)}
+.link.highlight{stroke-width:4.2;opacity:1;filter:drop-shadow(0 0 5px currentColor)}
+.tooltip{position:fixed;z-index:99;max-width:330px;background:rgba(18,11,28,.98);border:1px solid rgba(255,255,255,.14);color:#f9eaff;border-radius:10px;padding:13px 15px;box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:13px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(6px);transition:.12s}
+.tooltip.show{opacity:1;transform:none}
+.tooltip strong{display:block;color:#ff9de0;font-size:15px;margin-bottom:5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:#c8b9cf;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.academic-details{width:min(1220px,calc(100% - 44px));margin:0 auto 54px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(390px,.9fr);gap:18px;align-items:start}
+.data-panel{background:linear-gradient(145deg,rgba(26,11,34,.9),rgba(6,13,29,.92));border:1px solid rgba(255,112,207,.3);border-radius:14px;box-shadow:0 20px 55px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.035);overflow:hidden;backdrop-filter:blur(16px)}
+.data-panel h2{margin:0;padding:16px 18px;color:#ffafe2;font:700 21px Georgia,serif;letter-spacing:.02em;border-bottom:1px solid rgba(255,112,207,.25);text-shadow:0 0 16px rgba(255,83,196,.2)}
+.data-panel h2::before{content:"+";margin-right:9px;color:#75e7ed}.table-scroll{overflow-x:auto}.science-table{width:100%;border-collapse:collapse;color:#dacde4;font-size:14px;line-height:1.45}.science-table th,.science-table td{padding:12px 9px;border-right:1px solid rgba(128,166,218,.28);border-bottom:1px solid rgba(128,166,218,.25);vertical-align:middle}.science-table th:last-child,.science-table td:last-child{border-right:0}.science-table thead th{background:rgba(46,19,57,.52);color:#f1b6db;text-transform:uppercase;font-size:12px;letter-spacing:.035em;text-align:center}.science-table tbody tr{transition:background .18s}.science-table tbody tr:hover{background:rgba(107,57,132,.16)}.science-table td.num{text-align:center;white-space:nowrap}.science-table td.code{color:#bcd3ed;white-space:nowrap}.science-table .total-row{color:#ffb2df;font-weight:800;background:rgba(106,35,87,.18)}.workload-table thead th{text-transform:none;font-size:13px}.workload-table tbody td:first-child{color:#ead8ec}.data-note{margin:15px 17px 17px;color:#a99bb5;font-size:12px;line-height:1.65}.data-ornament{height:74px;margin:10px 16px 15px;opacity:.32;background:radial-gradient(ellipse at 65% 50%,rgba(239,80,194,.22),transparent 35%);position:relative;overflow:hidden}.data-ornament::before{content:"∇ · E = ρ / ε₀    ∇ × B = μ₀J + μ₀ε₀ ∂E/∂t";position:absolute;right:8px;top:18px;color:#ef8bd0;font:italic 18px Georgia,serif;transform:rotate(-3deg);white-space:nowrap}
+#footer{padding:5px 22px 34px;text-align:center;color:#9f90aa;font-size:13px;letter-spacing:.02em}
+#footer a{color:#d8c8df;font-weight:700;text-decoration:none;transition:color .2s ease,text-shadow .2s ease}
+#footer a:hover,#footer a:focus-visible{color:#ff7bd8;text-shadow:0 0 12px rgba(255,123,216,.45);outline:none}
+.notice{position:fixed;right:18px;bottom:18px;background:#1a1023;border:1px solid rgba(255,126,217,.28);color:#ffc3eb;padding:11px 14px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.18s;z-index:100}
+.notice.show{opacity:1;transform:none}
+@media(max-width:900px){
+  header{grid-template-columns:1fr}
+  .actions{justify-content:flex-start}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .academic-details{grid-template-columns:1fr;width:calc(100% - 28px)}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Bacharelado em Física</h1>
-  <p>Fluxograma da grade curricular do CEFET/RJ.</p>
-</main>
+<div class="cosmic-background" aria-hidden="true" hidden>
+  <i class="particle p1"></i><i class="particle p2"></i><i class="particle p3"></i><i class="particle p4"></i><i class="particle p5"></i><i class="particle p6"></i>
+  <svg class="space-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="planetPink" cx="32%" cy="26%"><stop stop-color="#d78ccf"/><stop offset=".42" stop-color="#713d82"/><stop offset=".78" stop-color="#251333"/><stop offset="1" stop-color="#070713"/></radialGradient>
+      <radialGradient id="planetBlue" cx="35%" cy="25%"><stop stop-color="#62b6cc"/><stop offset=".45" stop-color="#304a7c"/><stop offset="1" stop-color="#080b1d"/></radialGradient>
+      <linearGradient id="ring" x1="0" x2="1"><stop stop-color="#e890d2" stop-opacity=".08"/><stop offset=".5" stop-color="#d4bdff" stop-opacity=".5"/><stop offset="1" stop-color="#62dfea" stop-opacity=".08"/></linearGradient>
+    </defs>
+    <circle cx="1572" cy="155" r="112" fill="url(#planetPink)" opacity=".78"/><circle cx="20" cy="865" r="128" fill="url(#planetBlue)" opacity=".62"/>
+    <g transform="translate(1455 780) rotate(-14)" opacity=".72"><ellipse rx="168" ry="44" fill="none" stroke="url(#ring)" stroke-width="18"/><circle r="70" fill="url(#planetBlue)"/><path d="M-165 0a168 44 0 0 0 330 0" fill="none" stroke="url(#ring)" stroke-width="18"/></g>
+    <g class="constellation"><path d="M270 85l56 38 68-27 45 60 70-18M1080 95l52 45 63-17 48 62 68-30"/></g>
+    <g class="constellation-dot"><circle cx="270" cy="85" r="2"/><circle cx="326" cy="123" r="3"/><circle cx="394" cy="96" r="2"/><circle cx="439" cy="156" r="2.5"/><circle cx="509" cy="138" r="2"/><circle cx="1080" cy="95" r="2"/><circle cx="1132" cy="140" r="3"/><circle cx="1195" cy="123" r="2"/><circle cx="1243" cy="185" r="2.5"/></g>
+    <g class="science-ink pink" transform="translate(68 260) rotate(-12)"><circle r="43"/><circle r="32"/><path d="M31 31l52 52M42 55l-11 11"/></g>
+    <g class="science-ink violet" transform="translate(80 590)"><path d="M0 78C-2 18 82 5 102 57c18 47-8 102-28 137M17 84c-2-44 60-56 72-14 12 39-10 87-26 112M35 88c0-25 36-34 42-5 7 31-10 65-23 88M51 91c4 20-3 45-13 63M8 122c8 12 13 29 10 47"/></g>
+    <g class="science-ink" transform="translate(1495 380)"><path d="M-14-80h34l-7 22h-24zM0-58l-19 70M-28 8c-29 17-37 59-10 83M-55 94h92M-48 78h72M-7-10l36 12-7 25-38-12M19 28c35 12 42 47 18 64"/></g>
+    <g class="science-ink pink" transform="translate(1494 565)"><rect x="-55" y="-35" width="110" height="70" rx="8"/><circle r="25"/><circle r="14"/><path d="M-35-35l10-17h34l12 17M39-18h8"/></g>
+    <g class="science-ink" transform="translate(90 810)"><path d="M-45-80c100 42 4 118 88 164M43-80c-99 44-3 120-88 164M-29-68h57M-43-40h78M-38-10h74M-27 22h55M-40 54h76"/></g>
+    <g class="science-ink violet" transform="translate(1465 880) rotate(-12)"><path d="M-75-42h88l22 34h-88zM-54-8l-28 74M6-8l34 74M-100 66h166M14-35l43-18 12 20-36 24"/></g>
+    <g class="science-ink pink" transform="translate(285 880)"><ellipse rx="64" ry="23"/><ellipse rx="64" ry="23" transform="rotate(60)"/><ellipse rx="64" ry="23" transform="rotate(120)"/><circle r="5" fill="#f78bd8"/></g>
+    <g class="science-ink" transform="translate(1330 875)"><path d="M-38 42L0-48l38 90zM-20 25h40M-8 4h16"/></g>
+    <g class="science-ink violet"><path d="M10 475h115M16 475v-15m18 15v-8m18 8v-15m18 15v-8m18 8v-15m18 15v-8M1390 700q18-55 36 0t36 0 36 0 36 0 36 0"/></g>
+    <text class="formula" x="24" y="185">E = mc²</text><text class="formula" x="1370" y="250">iℏ ∂ψ/∂t = Ĥψ</text><text class="formula" x="118" y="955">Δx · Δp ≥ ℏ/2</text>
+  </svg>
+</div>
+<div class="planet one"></div>
+<div class="planet two"></div>
+<div class="ring-planet"></div>
+<div class="forensic-decor glass">🔎</div>
+<div class="forensic-decor print">🧬</div>
+<div class="forensic-decor scope">🔭</div>
+<div class="forensic-decor atom">⚛️</div>
+
+<header>
+  <div>
+    <div class="eyebrow">✦ Fluxograma da grade do Curso de ✦</div>
+    <h1>Bacharelado em Física</h1>
+    <div class="subtitle">CEFET/RJ · trilha acadêmica, ciência e perícia</div>
+  </div>
+  <div class="actions" hidden>
+    <button class="action-btn" id="clearHighlight">✨ Limpar destaque</button>
+    <button class="action-btn" id="toggleCompleted">📊 Ver concluídas</button>
+    <button class="action-btn" id="toggleExtras">🪐 Ocultar extras</button>
+    <button class="action-btn" id="exportProgress">💾 Exportar progresso</button>
+    <button class="action-btn" id="importProgress">📂 Importar progresso</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <h3>Minhas disciplinas 📌</h3>
+      <p>Clique no círculo de cada matéria para marcar como cursada. O progresso fica salvo automaticamente neste navegador.</p>
+      <select class="filter-select" id="periodFilter">
+        <option value="all">Todos os períodos</option>
+        <option value="1">1º período</option><option value="2">2º período</option><option value="3">3º período</option><option value="4">4º período</option><option value="5">5º período</option><option value="6">6º período</option><option value="7">7º período</option><option value="8">8º período</option>
+      </select>
+      <div style="height:14px"></div>
+      <div class="progress-row"><span>Concluídas</span><span id="progressText">0 / 0</span></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="completed-list" id="completedList"></div>
+      <button class="clear-completed" id="clearCompleted">🗑 Limpar todas</button>
+    </div>
+
+    <div class="panel">
+      <h3>Como funciona?</h3>
+      <ul>
+        <li>Passe o mouse para ver os pré-requisitos.</li>
+        <li>Clique na disciplina para fixar o destaque.</li>
+        <li>Marque as matérias que já cursou.</li>
+        <li>Use o botão “Ocultar extras” para remover Extensão, Complementar e Optativas.</li>
+        <li>As matérias cursadas podem ficar definidas diretamente no código.</li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="board-wrap" id="boardWrap">
+      <div class="board" id="board">
+        <svg id="links" aria-hidden="true">
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="context-stroke"></path>
+            </marker>
+          </defs>
+        </svg>
+        
+    <section class="period">
+      <h2>1º período</h2>
+      <div class="stack">
+        <article class="course basic" id="calc1" data-id="calc1" tabindex="0" aria-label="1.1 Cálculo a uma variável">
+          <button class="done-check" type="button" aria-label="Marcar Cálculo a uma variável como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">1.1</div>
+          <div class="course-title">Cálculo a uma variável</div>
+          <div class="course-meta"><span>GEXT 7301</span><span>5 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="alg1" data-id="alg1" tabindex="0" aria-label="1.2 Álgebra Linear I">
+          <button class="done-check" type="button" aria-label="Marcar Álgebra Linear I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">1.2</div>
+          <div class="course-title">Álgebra Linear I</div>
+          <div class="course-meta"><span>GEXT 7501</span><span>2 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="fis1" data-id="fis1" tabindex="0" aria-label="1.3 Física Básica I">
+          <button class="done-check" type="button" aria-label="Marcar Física Básica I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">1.3</div>
+          <div class="course-title">Física Básica I</div>
+          <div class="course-meta"><span>GFIS 8101</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="prat1" data-id="prat1" tabindex="0" aria-label="1.4 Práticas de Física I">
+          <button class="done-check" type="button" aria-label="Marcar Práticas de Física I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">1.4</div>
+          <div class="course-title">Práticas de Física I</div>
+          <div class="course-meta"><span>GFIS 8102</span><span>1 créditos</span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>2º período</h2>
+      <div class="stack">
+        <article class="course basic" id="calc2" data-id="calc2" tabindex="0" aria-label="2.1 Cálculo a várias variáveis">
+          <button class="done-check" type="button" aria-label="Marcar Cálculo a várias variáveis como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">2.1</div>
+          <div class="course-title">Cálculo a várias variáveis</div>
+          <div class="course-meta"><span>GEXT 7302</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="alg2" data-id="alg2" tabindex="0" aria-label="2.2 Álgebra Linear II">
+          <button class="done-check" type="button" aria-label="Marcar Álgebra Linear II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">2.2</div>
+          <div class="course-title">Álgebra Linear II</div>
+          <div class="course-meta"><span>GEXT 7502</span><span>3 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="fis2" data-id="fis2" tabindex="0" aria-label="2.3 Física Básica II">
+          <button class="done-check" type="button" aria-label="Marcar Física Básica II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">2.3</div>
+          <div class="course-title">Física Básica II</div>
+          <div class="course-meta"><span>GFIS 8201</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course basic" id="prat2" data-id="prat2" tabindex="0" aria-label="2.4 Práticas de Física II">
+          <button class="done-check" type="button" aria-label="Marcar Práticas de Física II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">2.4</div>
+          <div class="course-title">Práticas de Física II</div>
+          <div class="course-meta"><span>GFIS 8202</span><span>1 créditos</span></div>
+        </article>
+        
+        <article class="course complementary" id="comp" data-id="comp" tabindex="0" aria-label="2.5 Computação">
+          <button class="done-check" type="button" aria-label="Marcar Computação como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">2.5</div>
+          <div class="course-title">Computação</div>
+          <div class="course-meta"><span>GEXT 7401</span><span>3 créditos</span></div>
+        </article>
+        
+        <article class="course complementary" id="compl2" data-id="compl2" tabindex="0" aria-label="Complementar">
+          <button class="done-check" type="button" aria-label="Marcar Complementar como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Complementar</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>3º período</h2>
+      <div class="stack">
+        <article class="course general" id="fismat1" data-id="fismat1" tabindex="0" aria-label="3.1 Física Matemática I">
+          <button class="done-check" type="button" aria-label="Marcar Física Matemática I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">3.1</div>
+          <div class="course-title">Física Matemática I</div>
+          <div class="course-meta"><span>GFIS 8301</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="estat" data-id="estat" tabindex="0" aria-label="3.2 Estatística">
+          <button class="done-check" type="button" aria-label="Marcar Estatística como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">3.2</div>
+          <div class="course-title">Estatística</div>
+          <div class="course-meta"><span>GEXT 7601</span><span>3 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="fis3" data-id="fis3" tabindex="0" aria-label="3.3 Física Básica III">
+          <button class="done-check" type="button" aria-label="Marcar Física Básica III como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">3.3</div>
+          <div class="course-title">Física Básica III</div>
+          <div class="course-meta"><span>GFIS 8302</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="prat3" data-id="prat3" tabindex="0" aria-label="3.4 Práticas de Física III">
+          <button class="done-check" type="button" aria-label="Marcar Práticas de Física III como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">3.4</div>
+          <div class="course-title">Práticas de Física III</div>
+          <div class="course-meta"><span>GFIS 8303</span><span>1 créditos</span></div>
+        </article>
+        
+        <article class="course complementary" id="compl3" data-id="compl3" tabindex="0" aria-label="Complementar">
+          <button class="done-check" type="button" aria-label="Marcar Complementar como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Complementar</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        
+        <article class="course extension" id="ext3" data-id="ext3" tabindex="0" aria-label="Extensão">
+          <button class="done-check" type="button" aria-label="Marcar Extensão como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Extensão</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>4º período</h2>
+      <div class="stack">
+        <article class="course general" id="fismat2" data-id="fismat2" tabindex="0" aria-label="4.1 Física Matemática II">
+          <button class="done-check" type="button" aria-label="Marcar Física Matemática II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">4.1</div>
+          <div class="course-title">Física Matemática II</div>
+          <div class="course-meta"><span>GFIS 8401</span><span>5 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="mecclass" data-id="mecclass" tabindex="0" aria-label="4.2 Mecânica Clássica">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Clássica como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">4.2</div>
+          <div class="course-title">Mecânica Clássica</div>
+          <div class="course-meta"><span>GFIS 8405</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="fis4" data-id="fis4" tabindex="0" aria-label="4.3 Física Básica IV">
+          <button class="done-check" type="button" aria-label="Marcar Física Básica IV como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">4.3</div>
+          <div class="course-title">Física Básica IV</div>
+          <div class="course-meta"><span>GFIS 8402</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course general" id="prat4" data-id="prat4" tabindex="0" aria-label="4.4 Práticas de Física IV">
+          <button class="done-check" type="button" aria-label="Marcar Práticas de Física IV como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">4.4</div>
+          <div class="course-title">Práticas de Física IV</div>
+          <div class="course-meta"><span>GFIS 8403</span><span>1 créditos</span></div>
+        </article>
+        
+        <article class="course complementary" id="fiscomp" data-id="fiscomp" tabindex="0" aria-label="4.5 Física Computacional I">
+          <button class="done-check" type="button" aria-label="Marcar Física Computacional I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">4.5</div>
+          <div class="course-title">Física Computacional I</div>
+          <div class="course-meta"><span>GFIS 8406</span><span>3 créditos</span></div>
+        </article>
+        
+        <article class="course extension" id="ext4" data-id="ext4" tabindex="0" aria-label="Extensão">
+          <button class="done-check" type="button" aria-label="Marcar Extensão como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Extensão</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>5º período</h2>
+      <div class="stack">
+        <article class="course specific" id="fismat3" data-id="fismat3" tabindex="0" aria-label="5.1 Física Matemática III">
+          <button class="done-check" type="button" aria-label="Marcar Física Matemática III como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">5.1</div>
+          <div class="course-title">Física Matemática III</div>
+          <div class="course-meta"><span>GFIS 8501</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="mecanal1" data-id="mecanal1" tabindex="0" aria-label="5.2 Mecânica Analítica I">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Analítica I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">5.2</div>
+          <div class="course-title">Mecânica Analítica I</div>
+          <div class="course-meta"><span>GFIS 8505</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="eletro1" data-id="eletro1" tabindex="0" aria-label="5.3 Eletromagnetismo I">
+          <button class="done-check" type="button" aria-label="Marcar Eletromagnetismo I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">5.3</div>
+          <div class="course-title">Eletromagnetismo I</div>
+          <div class="course-meta"><span>GFIS 8504</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="fismod" data-id="fismod" tabindex="0" aria-label="5.4 Física Moderna">
+          <button class="done-check" type="button" aria-label="Marcar Física Moderna como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">5.4</div>
+          <div class="course-title">Física Moderna</div>
+          <div class="course-meta"><span>GFIS 8502</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course complementary" id="pratmod" data-id="pratmod" tabindex="0" aria-label="5.5 Práticas de Física Moderna">
+          <button class="done-check" type="button" aria-label="Marcar Práticas de Física Moderna como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">5.5</div>
+          <div class="course-title">Práticas de Física Moderna</div>
+          <div class="course-meta"><span>GFIS 8503</span><span>1 créditos</span></div>
+        </article>
+        
+        <article class="course extension" id="ext5" data-id="ext5" tabindex="0" aria-label="Extensão">
+          <button class="done-check" type="button" aria-label="Marcar Extensão como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Extensão</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>6º período</h2>
+      <div class="stack">
+        <article class="course specific" id="eletro2" data-id="eletro2" tabindex="0" aria-label="6.1 Eletromagnetismo II">
+          <button class="done-check" type="button" aria-label="Marcar Eletromagnetismo II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">6.1</div>
+          <div class="course-title">Eletromagnetismo II</div>
+          <div class="course-meta"><span>GFIS 8601</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="quant1" data-id="quant1" tabindex="0" aria-label="6.2 Mecânica Quântica I">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Quântica I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">6.2</div>
+          <div class="course-title">Mecânica Quântica I</div>
+          <div class="course-meta"><span>GFIS 8602</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="mecanal2" data-id="mecanal2" tabindex="0" aria-label="6.3 Mecânica Analítica II">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Analítica II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">6.3</div>
+          <div class="course-title">Mecânica Analítica II</div>
+          <div class="course-meta"><span>GFIS 8603</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="termo" data-id="termo" tabindex="0" aria-label="6.4 Termodinâmica">
+          <button class="done-check" type="button" aria-label="Marcar Termodinâmica como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">6.4</div>
+          <div class="course-title">Termodinâmica</div>
+          <div class="course-meta"><span>GFIS 8604</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course extension" id="ext6" data-id="ext6" tabindex="0" aria-label="Extensão">
+          <button class="done-check" type="button" aria-label="Marcar Extensão como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Extensão</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>7º período</h2>
+      <div class="stack">
+        <article class="course specific" id="mecestat" data-id="mecestat" tabindex="0" aria-label="7.1 Mecânica Estatística">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Estatística como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">7.1</div>
+          <div class="course-title">Mecânica Estatística</div>
+          <div class="course-meta"><span>GFIS 8701</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="quant2" data-id="quant2" tabindex="0" aria-label="7.2 Mecânica Quântica II">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Quântica II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">7.2</div>
+          <div class="course-title">Mecânica Quântica II</div>
+          <div class="course-meta"><span>GFIS 8702</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="atom" data-id="atom" tabindex="0" aria-label="7.3 Física Atômica e Molecular">
+          <button class="done-check" type="button" aria-label="Marcar Física Atômica e Molecular como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">7.3</div>
+          <div class="course-title">Física Atômica e Molecular</div>
+          <div class="course-meta"><span>GFIS 8703</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="nuclear" data-id="nuclear" tabindex="0" aria-label="7.4 Física Nuclear e Partículas Elementares">
+          <button class="done-check" type="button" aria-label="Marcar Física Nuclear e Partículas Elementares como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">7.4</div>
+          <div class="course-title">Física Nuclear e Partículas Elementares</div>
+          <div class="course-meta"><span>GFIS 8704</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course optional" id="mono1" data-id="mono1" tabindex="0" aria-label="Monografia I">
+          <button class="done-check" type="button" aria-label="Marcar Monografia I como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Monografia I</div>
+          <div class="course-meta"><span>GFIS 8705</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course optional" id="opt1" data-id="opt1" tabindex="0" aria-label="Optativa 1">
+          <button class="done-check" type="button" aria-label="Marcar Optativa 1 como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Optativa 1</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="period">
+      <h2>8º período</h2>
+      <div class="stack">
+        <article class="course specific" id="condensada" data-id="condensada" tabindex="0" aria-label="8.1 Física da Matéria Condensada">
+          <button class="done-check" type="button" aria-label="Marcar Física da Matéria Condensada como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">8.1</div>
+          <div class="course-title">Física da Matéria Condensada</div>
+          <div class="course-meta"><span>GFIS 8801</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course specific" id="quantrel" data-id="quantrel" tabindex="0" aria-label="8.2 Mecânica Quântica Relativística">
+          <button class="done-check" type="button" aria-label="Marcar Mecânica Quântica Relativística como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number">8.2</div>
+          <div class="course-title">Mecânica Quântica Relativística</div>
+          <div class="course-meta"><span>GFIS 8802</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course optional" id="mono2" data-id="mono2" tabindex="0" aria-label="Monografia II">
+          <button class="done-check" type="button" aria-label="Marcar Monografia II como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Monografia II</div>
+          <div class="course-meta"><span>GFIS 8805</span><span>4 créditos</span></div>
+        </article>
+        
+        <article class="course optional" id="opt2" data-id="opt2" tabindex="0" aria-label="Optativa 2">
+          <button class="done-check" type="button" aria-label="Marcar Optativa 2 como cursada" title="Marcar como cursada">✓</button>
+          <div class="course-number"></div>
+          <div class="course-title">Optativa 2</div>
+          <div class="course-meta"><span></span><span></span></div>
+        </article>
+        </div>
+    </section>
+    
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#a34781"></i>Formação básica</span>
+      <span><i class="dot" style="background:#4264aa"></i>Formação geral</span>
+      <span><i class="dot" style="background:#238995"></i>Formação específica</span>
+      <span><i class="dot" style="background:#b07918"></i>Complementar</span>
+      <span><i class="dot" style="background:#4d8a35"></i>Extensão</span>
+      <span><i class="dot" style="background:#6f3c98"></i>Optativa / Monografia</span>
+    </div>
+  </main>
+</div>
+
+<section class="academic-details" aria-label="Informa&ccedil;&otilde;es acad&ecirc;micas complementares">
+  <article class="data-panel" id="electiveCourses" hidden>
+    <h2>Disciplinas Optativas</h2>
+    <div class="table-scroll"><table class="science-table optional-table">
+      <thead><tr><th>C&oacute;digo</th><th>T&iacute;tulo</th><th>Carga hor&aacute;ria</th><th>Cr&eacute;ditos</th><th>Situa&ccedil;&atilde;o</th></tr></thead>
+      <tbody>
+        <tr><td class="code">GEAMB1209</td><td>Express&atilde;o Oral e Escrita</td><td class="num">36h</td><td class="num">2</td><td class="num">Vencido</td></tr>
+        <tr><td class="code">GCC1310</td><td>Fundamentos de Redes de Computadores</td><td class="num">72h</td><td class="num">4</td><td class="num">Vencido</td></tr>
+        <tr><td class="code">GEDA7301</td><td>Humanidades e Ci&ecirc;ncias Sociais</td><td class="num">36h</td><td class="num">2</td><td class="num">Vencido</td></tr>
+        <tr><td class="code">GLEA1096</td><td>Identidade Discursiva e Cinema</td><td class="num">36h</td><td class="num">2</td><td class="num">Vencido</td></tr>
+        <tr class="total-row"><td colspan="2">TOTAL DE OPTATIVAS</td><td class="num">180h</td><td class="num">10</td><td class="num">Vencido</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+  <article class="data-panel" id="courseWorkload" hidden>
+    <h2>Carga Hor&aacute;ria do Curso</h2>
+    <div class="table-scroll"><table class="science-table workload-table">
+      <thead><tr><th>Grupo</th><th>Carga hor&aacute;ria<br>realizada</th><th>Carga hor&aacute;ria<br>exigida</th><th>Progresso</th></tr></thead>
+      <tbody>
+        <tr><td>Obrigat&oacute;rias</td><td class="num">1368h</td><td class="num">2304h</td><td class="num">59,4%</td></tr>
+        <tr><td>Optativas</td><td class="num">180h</td><td class="num">144h</td><td class="num">125%</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td class="num">1548h</td><td class="num">2448h</td><td class="num">63,2%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="data-note">As optativas somam 180 horas realizadas, ultrapassando em 36 horas a carga exigida de 144 horas.</p>
+    <div class="data-ornament" aria-hidden="true"></div>
+  </article>
+</section>
+
+<div id="footer" hidden>
+  Desenvolvido por
+  <a href="https://github.com/HttpsNatty" target="_blank" rel="noopener noreferrer">Natty</a>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+<div class="notice" id="notice"></div>
+
+<script>
+const courses = [{"id": "calc1", "period": 1, "number": "1.1", "name": "Cálculo a uma variável", "code": "GEXT 7301", "credits": 5, "color": "basic", "prereqs": []}, {"id": "alg1", "period": 1, "number": "1.2", "name": "Álgebra Linear I", "code": "GEXT 7501", "credits": 2, "color": "basic", "prereqs": []}, {"id": "fis1", "period": 1, "number": "1.3", "name": "Física Básica I", "code": "GFIS 8101", "credits": 4, "color": "basic", "prereqs": []}, {"id": "prat1", "period": 1, "number": "1.4", "name": "Práticas de Física I", "code": "GFIS 8102", "credits": 1, "color": "basic", "prereqs": []}, {"id": "calc2", "period": 2, "number": "2.1", "name": "Cálculo a várias variáveis", "code": "GEXT 7302", "credits": 4, "color": "basic", "prereqs": ["calc1"]}, {"id": "alg2", "period": 2, "number": "2.2", "name": "Álgebra Linear II", "code": "GEXT 7502", "credits": 3, "color": "basic", "prereqs": ["alg1"]}, {"id": "fis2", "period": 2, "number": "2.3", "name": "Física Básica II", "code": "GFIS 8201", "credits": 4, "color": "basic", "prereqs": ["calc1", "fis1"]}, {"id": "prat2", "period": 2, "number": "2.4", "name": "Práticas de Física II", "code": "GFIS 8202", "credits": 1, "color": "basic", "prereqs": ["fis1", "prat1"]}, {"id": "comp", "period": 2, "number": "2.5", "name": "Computação", "code": "GEXT 7401", "credits": 3, "color": "complementary", "prereqs": []}, {"id": "compl2", "period": 2, "number": "", "name": "Complementar", "code": "", "credits": 0, "color": "complementary", "prereqs": []}, {"id": "fismat1", "period": 3, "number": "3.1", "name": "Física Matemática I", "code": "GFIS 8301", "credits": 4, "color": "general", "prereqs": ["calc2", "alg2"]}, {"id": "estat", "period": 3, "number": "3.2", "name": "Estatística", "code": "GEXT 7601", "credits": 3, "color": "general", "prereqs": ["calc2"]}, {"id": "fis3", "period": 3, "number": "3.3", "name": "Física Básica III", "code": "GFIS 8302", "credits": 4, "color": "general", "prereqs": ["calc2", "fis1"]}, {"id": "prat3", "period": 3, "number": "3.4", "name": "Práticas de Física III", "code": "GFIS 8303", "credits": 1, "color": "general", "prereqs": ["prat2"]}, {"id": "compl3", "period": 3, "number": "", "name": "Complementar", "code": "", "credits": 0, "color": "complementary", "prereqs": []}, {"id": "ext3", "period": 3, "number": "", "name": "Extensão", "code": "", "credits": 0, "color": "extension", "prereqs": []}, {"id": "fismat2", "period": 4, "number": "4.1", "name": "Física Matemática II", "code": "GFIS 8401", "credits": 5, "color": "general", "prereqs": ["fismat1", "estat"]}, {"id": "mecclass", "period": 4, "number": "4.2", "name": "Mecânica Clássica", "code": "GFIS 8405", "credits": 4, "color": "general", "prereqs": ["fismat1", "fis2"]}, {"id": "fis4", "period": 4, "number": "4.3", "name": "Física Básica IV", "code": "GFIS 8402", "credits": 4, "color": "general", "prereqs": ["fis3"]}, {"id": "prat4", "period": 4, "number": "4.4", "name": "Práticas de Física IV", "code": "GFIS 8403", "credits": 1, "color": "general", "prereqs": ["fis3", "prat3"]}, {"id": "fiscomp", "period": 4, "number": "4.5", "name": "Física Computacional I", "code": "GFIS 8406", "credits": 3, "color": "complementary", "prereqs": ["comp", "fismat1"]}, {"id": "ext4", "period": 4, "number": "", "name": "Extensão", "code": "", "credits": 0, "color": "extension", "prereqs": []}, {"id": "fismat3", "period": 5, "number": "5.1", "name": "Física Matemática III", "code": "GFIS 8501", "credits": 4, "color": "specific", "prereqs": ["fismat2"]}, {"id": "mecanal1", "period": 5, "number": "5.2", "name": "Mecânica Analítica I", "code": "GFIS 8505", "credits": 4, "color": "specific", "prereqs": ["fismat2", "mecclass"]}, {"id": "eletro1", "period": 5, "number": "5.3", "name": "Eletromagnetismo I", "code": "GFIS 8504", "credits": 4, "color": "specific", "prereqs": ["fismat2", "fis3"]}, {"id": "fismod", "period": 5, "number": "5.4", "name": "Física Moderna", "code": "GFIS 8502", "credits": 4, "color": "specific", "prereqs": ["fis4"]}, {"id": "pratmod", "period": 5, "number": "5.5", "name": "Práticas de Física Moderna", "code": "GFIS 8503", "credits": 1, "color": "complementary", "prereqs": ["prat4"]}, {"id": "ext5", "period": 5, "number": "", "name": "Extensão", "code": "", "credits": 0, "color": "extension", "prereqs": []}, {"id": "eletro2", "period": 6, "number": "6.1", "name": "Eletromagnetismo II", "code": "GFIS 8601", "credits": 4, "color": "specific", "prereqs": ["eletro1"]}, {"id": "quant1", "period": 6, "number": "6.2", "name": "Mecânica Quântica I", "code": "GFIS 8602", "credits": 4, "color": "specific", "prereqs": ["fismat3", "fismod"]}, {"id": "mecanal2", "period": 6, "number": "6.3", "name": "Mecânica Analítica II", "code": "GFIS 8603", "credits": 4, "color": "specific", "prereqs": ["mecanal1"]}, {"id": "termo", "period": 6, "number": "6.4", "name": "Termodinâmica", "code": "GFIS 8604", "credits": 4, "color": "specific", "prereqs": ["fis2", "fismat3"]}, {"id": "ext6", "period": 6, "number": "", "name": "Extensão", "code": "", "credits": 0, "color": "extension", "prereqs": []}, {"id": "mecestat", "period": 7, "number": "7.1", "name": "Mecânica Estatística", "code": "GFIS 8701", "credits": 4, "color": "specific", "prereqs": ["quant1", "termo"]}, {"id": "quant2", "period": 7, "number": "7.2", "name": "Mecânica Quântica II", "code": "GFIS 8702", "credits": 4, "color": "specific", "prereqs": ["quant1"]}, {"id": "atom", "period": 7, "number": "7.3", "name": "Física Atômica e Molecular", "code": "GFIS 8703", "credits": 4, "color": "specific", "prereqs": ["quant1"]}, {"id": "nuclear", "period": 7, "number": "7.4", "name": "Física Nuclear e Partículas Elementares", "code": "GFIS 8704", "credits": 4, "color": "specific", "prereqs": ["quant1"]}, {"id": "mono1", "period": 7, "number": "", "name": "Monografia I", "code": "GFIS 8705", "credits": 4, "color": "optional", "prereqs": []}, {"id": "opt1", "period": 7, "number": "", "name": "Optativa 1", "code": "", "credits": 0, "color": "optional", "prereqs": []}, {"id": "condensada", "period": 8, "number": "8.1", "name": "Física da Matéria Condensada", "code": "GFIS 8801", "credits": 4, "color": "specific", "prereqs": ["mecestat", "quant2"]}, {"id": "quantrel", "period": 8, "number": "8.2", "name": "Mecânica Quântica Relativística", "code": "GFIS 8802", "credits": 4, "color": "specific", "prereqs": ["quant2"]}, {"id": "mono2", "period": 8, "number": "", "name": "Monografia II", "code": "GFIS 8805", "credits": 4, "color": "optional", "prereqs": ["mono1"]}, {"id": "opt2", "period": 8, "number": "", "name": "Optativa 2", "code": "", "credits": 0, "color": "optional", "prereqs": []}];
+const byId = Object.fromEntries(courses.map(c => [c.id, c]));
+const totalCountable = courses.filter(c => c.code || c.number).length;
+const board = document.getElementById('board');
+const svg = document.getElementById('links');
+const tooltip = document.getElementById('tooltip');
+const notice = document.getElementById('notice');
+/*
+  MATÉRIAS JÁ CURSADAS — SALVAMENTO FIXO
+  Coloque aqui os IDs das disciplinas concluídas.
+  Exemplo:
+  const FIXED_COMPLETED = [
+  'calc1', 'alg1', 'fis1', 'prat1', 'calc2', 'alg2', 'fis2', 'prat2', 'comp', 'fismat1', 'estat', 'fis3', 'prat3', 'fismat2', 'mecclass', 'fis4', 'prat4', 'fiscomp', 'fismat3', 'mecanal1', 'fismod', 'pratmod'
+];
+
+  IDs disponíveis:
+  calc1, alg1, fis1, prat1,
+  calc2, alg2, fis2, prat2, comp,
+  fismat1, estat, fis3, prat3,
+  fismat2, mecclass, fis4, prat4, fiscomp,
+  fismat3, mecanal1, eletro1, fismod, pratmod,
+  eletro2, quant1, mecanal2, termo,
+  mecestat, quant2, atom, nuclear, mono1,
+  condensada, quantrel, mono2
+*/
+const FIXED_COMPLETED = [
+  'calc1', 'alg1', 'fis1', 'prat1', 'calc2', 'alg2', 'fis2', 'prat2', 'comp', 'fismat1', 'estat', 'fis3', 'prat3', 'fismat2', 'mecclass', 'fis4', 'prat4', 'fiscomp', 'fismat3', 'mecanal1', 'fismod', 'pratmod'
+];
+
+let pinned = null;
+let onlyCompleted = false;
+let hideExtras = false;
+let completed = new Set(FIXED_COMPLETED);
+
+function colorFor(course) {
+  const map = {
+    basic:'#ff73ce', general:'#6fa8ff', specific:'#51dfd9',
+    complementary:'#f4b73c', extension:'#8ed35f', optional:'#c479ff'
+  };
+  return map[course.color] || '#fff';
+}
+
+function point(el, side) {
+  const b = board.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return {
+    x: side === 'right' ? r.right - b.left : r.left - b.left,
+    y: r.top - b.top + r.height / 2
+  };
+}
+
+function pathFor(a,b) {
+  const p1 = point(a,'right');
+  const p2 = point(b,'left');
+  const mid = p1.x + Math.max(24,(p2.x-p1.x)*.52);
+  return `M ${p1.x} ${p1.y} L ${mid} ${p1.y} L ${mid} ${p2.y} L ${p2.x} ${p2.y}`;
+}
+
+function drawLinks() {
+  svg.querySelectorAll('.link').forEach(n=>n.remove());
+  const rect = board.getBoundingClientRect();
+  svg.setAttribute('width',rect.width);
+  svg.setAttribute('height',rect.height);
+  courses.forEach(c => c.prereqs.forEach(pre => {
+    const from = document.getElementById(pre);
+    const to = document.getElementById(c.id);
+    if(!from || !to) return;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',pathFor(from,to));
+    path.setAttribute('class','link');
+    path.style.stroke = colorFor(c);
+    path.dataset.from = pre;
+    path.dataset.to = c.id;
+    svg.appendChild(path);
+  }));
+  applyHighlight();
+}
+
+function relatedIds(id) {
+  const c = byId[id];
+  return new Set([id,...(c?.prereqs||[])]);
+}
+
+function applyHighlight() {
+  document.querySelectorAll('.course').forEach(el => el.classList.remove('active','dim'));
+  document.querySelectorAll('.link').forEach(el => {
+    el.classList.toggle('highlight', !!pinned && el.dataset.to===pinned);
+    el.style.display = pinned ? (el.dataset.to===pinned ? '' : 'none') : '';
+  });
+  if(pinned) {
+    const related = relatedIds(pinned);
+    document.querySelectorAll('.course').forEach(el => {
+      if(related.has(el.dataset.id)) el.classList.add('active');
+      else el.classList.add('dim');
+    });
+  }
+}
+
+function tooltipText(id) {
+  const c = byId[id];
+  const names = c.prereqs.map(p => byId[p]?.name).filter(Boolean);
+  const status = completed.has(id) ? '<br><b style="color:#ff91db">✓ Já cursada</b>' : '';
+  return names.length
+    ? `<strong>${c.number ? c.number+' ' : ''}${c.name}</strong><b>Pré-requisitos:</b><br>${names.map(n=>'• '+n).join('<br>')}<br><br>${c.credits ? c.credits+' créditos' : ''}${c.code ? ' · '+c.code : ''}${status}`
+    : `<strong>${c.number ? c.number+' ' : ''}${c.name}</strong>Esta disciplina não possui pré-requisitos cadastrados.<br><br>${c.credits ? c.credits+' créditos' : ''}${c.code ? ' · '+c.code : ''}${status}`;
+}
+
+function showTip(e,id) {
+  tooltip.innerHTML = tooltipText(id);
+  tooltip.classList.add('show');
+  moveTip(e);
+}
+function moveTip(e) {
+  const x = Math.min(window.innerWidth-350,e.clientX+16);
+  const y = Math.min(window.innerHeight-180,e.clientY+16);
+  tooltip.style.left=Math.max(8,x)+'px';
+  tooltip.style.top=Math.max(8,y)+'px';
+}
+function hideTip() { tooltip.classList.remove('show'); }
+
+function saveProgress() {
+  updateProgressUI();
+  flash('Alteração feita nesta sessão. Para deixá-la fixa, adicione o ID em FIXED_COMPLETED.');
+}
+
+function updateProgressUI() {
+  document.querySelectorAll('.course').forEach(el => el.classList.toggle('completed',completed.has(el.dataset.id)));
+  const validCompleted = [...completed].filter(id => {
+    const c = byId[id];
+    return c && (c.code || c.number);
+  });
+  const pct = totalCountable ? Math.round(validCompleted.length / totalCountable * 100) : 0;
+  document.getElementById('progressText').textContent = `${validCompleted.length} / ${totalCountable} · ${pct}%`;
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('completedList').innerHTML = validCompleted.length
+    ? validCompleted.map(id => `<div class="completed-item"><span class="mini-check">✓</span><span>${byId[id].number ? byId[id].number+' ' : ''}${byId[id].name}</span></div>`).join('')
+    : '<p>Nenhuma disciplina marcada ainda.</p>';
+  applyFilters();
+}
+
+function applyFilters() {
+  const period = document.getElementById('periodFilter').value;
+  document.querySelectorAll('.course').forEach(el => {
+    const c = byId[el.dataset.id];
+    const periodOk = period==='all' || String(c.period)===period;
+    const completedOk = !onlyCompleted || completed.has(c.id);
+
+    // Extras / não obrigatórias:
+    // Complementar, Extensão e Optativas.
+    // Monografia continua visível por ser parte da grade principal.
+    const isExtra =
+      c.color === 'extension' ||
+      c.id.startsWith('compl') ||
+      c.id.startsWith('opt');
+
+    const extrasOk = !hideExtras || !isExtra;
+    el.style.display = periodOk && completedOk && extrasOk ? '' : 'none';
+  });
+  drawLinksSoon();
+}
+
+let redrawTimer;
+function drawLinksSoon() {
+  clearTimeout(redrawTimer);
+  redrawTimer = setTimeout(drawLinks,80);
+}
+
+function flash(message) {
+  notice.textContent = message;
+  notice.classList.add('show');
+  setTimeout(()=>notice.classList.remove('show'),1800);
+}
+
+document.querySelectorAll('.course').forEach(el => {
+  const id = el.dataset.id;
+  const check = el.querySelector('.done-check');
+
+  check.addEventListener('click', e => {
+    e.stopPropagation();
+    completed.has(id) ? completed.delete(id) : completed.add(id);
+    saveProgress();
+    flash(completed.has(id) ? 'Disciplina marcada como cursada 💗' : 'Disciplina removida do progresso');
+  });
+
+  el.addEventListener('mouseenter', e => { if(!pinned){pinned=id;applyHighlight();} showTip(e,id); });
+  el.addEventListener('mousemove',moveTip);
+  el.addEventListener('mouseleave',()=>{ hideTip(); if(!el.dataset.pinned && pinned===id){pinned=null;applyHighlight();} });
+  el.addEventListener('click',e=>{
+    document.querySelectorAll('.course').forEach(x=>delete x.dataset.pinned);
+    if(pinned===id && el.classList.contains('active')) pinned=null;
+    else {pinned=id;el.dataset.pinned='1';}
+    applyHighlight(); showTip(e,id);
+  });
+});
+
+document.getElementById('clearHighlight').addEventListener('click',()=>{
+  pinned=null; document.querySelectorAll('.course').forEach(x=>delete x.dataset.pinned); hideTip(); applyHighlight();
+});
+
+document.getElementById('toggleCompleted').addEventListener('click',e=>{
+  onlyCompleted=!onlyCompleted;
+  e.currentTarget.textContent = onlyCompleted ? '🌌 Ver todas' : '📊 Ver concluídas';
+  applyFilters();
+});
+
+document.getElementById('toggleExtras').addEventListener('click',e=>{
+  hideExtras = !hideExtras;
+  e.currentTarget.textContent = hideExtras ? '🪐 Mostrar extras' : '🪐 Ocultar extras';
+  applyFilters();
+});
+
+document.getElementById('periodFilter').addEventListener('change',applyFilters);
+
+document.getElementById('clearCompleted').addEventListener('click',()=>{
+  if(confirm('Deseja realmente apagar todas as disciplinas marcadas como cursadas?')) {
+    completed.clear(); updateProgressUI(); flash('Progresso limpo nesta sessão');
+  }
+});
+
+document.getElementById('exportProgress').addEventListener('click',()=>{
+  const payload = {
+    app:'Fluxograma de Física CEFET/RJ',
+    exportedAt:new Date().toISOString(),
+    completed:[...completed]
+  };
+  const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='progresso-fisica-cefet.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  flash('Progresso exportado');
+});
+
+document.getElementById('importProgress').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  try {
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data.completed)) throw new Error();
+    completed=new Set(data.completed.filter(id=>byId[id]));
+    updateProgressUI();
+    flash('Progresso importado com sucesso');
+  } catch {
+    alert('Arquivo de progresso inválido.');
+  }
+  e.target.value='';
+});
+
+window.addEventListener('resize',drawLinksSoon);
+window.addEventListener('load',()=>{updateProgressUI();drawLinks();});
+setTimeout(()=>{updateProgressUI();drawLinks();},120);
+</script>
 </body>
 </html>
